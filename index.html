@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Meu roteiro – Festival Submundo 808’26</title>
+<meta name="claude:search" content="Planejador de roteiro em preto e laranja, com grade de palcos estilo clashfinder, mobile, do Festival Submundo 808 de 12 de dezembro. Escolha ou arraste DJs dos palcos Submundo, Fluxo, Rua e Tomahouse para montar sua linha do tempo e ver a ordem final do seu rolê, dividir sets que batem e juntar com roteiros de amigos. Visual escuro com laranja.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0d0d0d;--line:#232323;--or:#f9a043;--tx:#f4f4f4;--mut:#8a8a8a;--f:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 var(--f)}
+h2{margin:0;font:800 15px/1 var(--f);font-stretch:75%;letter-spacing:1.5px;text-transform:uppercase;color:var(--or)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px clamp(14px,3vw,28px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font:800 30px/1 var(--f);font-stretch:75%;color:var(--or)}
+.brand span{color:var(--mut);font-size:13px}
+.me{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}
+.me input{background:#111;border:1px solid #2a2a2a;border-radius:8px;color:var(--tx);padding:7px 10px;font:600 14px var(--f);width:150px}
+main{display:grid;grid-template-columns:340px 1fr;gap:16px;padding:16px clamp(14px,3vw,28px);max-width:1280px;margin:auto;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.panel h2{margin-bottom:12px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.ph h2{margin:0}
+.sg{display:flex;background:#161616;border-radius:10px;padding:3px}
+.sg button{background:transparent;color:var(--mut);border:0;border-radius:8px;padding:7px 12px;font:700 13px var(--f);cursor:pointer}
+.sg button.on{background:var(--or);color:#000}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button{background:#161616;color:var(--tx);border:1px solid #2a2a2a;border-radius:20px;padding:6px 12px;font:600 13px var(--f);cursor:pointer}
+.tabs button.on{background:var(--or);color:#000;border-color:var(--or)}
+input[type=search]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #2a2a2a;background:#111;color:var(--tx);margin-bottom:10px;font:15px var(--f)}
+#list{max-height:72vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.dj{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 12px;background:#141414;border:1px solid #232323;border-left:5px solid var(--or);border-radius:10px;cursor:grab;user-select:none}
+.dj .tm{font:800 22px/1 var(--f);font-stretch:75%;min-width:62px;color:#fff}
+.dj .t{flex:1;font:800 16px/1.1 var(--f);font-stretch:75%;text-transform:uppercase}
+.dj small{display:block;font:500 12px var(--f);text-transform:none;color:var(--mut);margin-top:3px}
+.dj .ck{width:26px;height:26px;border-radius:50%;border:1.5px solid #444;text-align:center;line-height:23px;font-size:15px;color:#aaa}
+.dj.sel{background:#2a1a08;border-color:#5a3a12;border-left-color:inherit}
+.dj.sel .ck{background:var(--or);border-color:var(--or);color:#000}
+#tl{position:relative;overflow:auto;max-height:78vh;border:1px solid var(--line);border-radius:12px;background:#050505;overscroll-behavior:contain}
+#tl.over{outline:2px dashed var(--or)}
+.gh,.gb{display:grid;grid-template-columns:44px repeat(4,minmax(118px,1fr));min-width:580px}
+.gh{position:sticky;top:0;z-index:6;background:#000;border-bottom:1px solid var(--line)}
+.gc0{position:sticky;left:0;background:#000;z-index:7}
+.gs{padding:10px 6px 8px;text-align:center;font:800 14px/1 var(--f);font-stretch:75%;letter-spacing:1px;text-transform:uppercase;border-bottom:3px solid}
+.gb{margin-top:8px}
+.ax{position:sticky;left:0;z-index:4;background:#000;height:100%}
+.ax span{position:absolute;right:6px;transform:translateY(-.5em);font:800 13px/1 var(--f);font-stretch:75%;color:var(--or)}
+.col{position:relative;border-left:1px solid #1c1c1c;background-image:linear-gradient(#1c1c1c 1px,transparent 1px);background-size:100% 75px}
+.blk{position:absolute;left:3px;right:3px;background:var(--c);color:var(--t);border-radius:7px;padding:5px 7px;overflow:hidden;opacity:.38;cursor:pointer;font-stretch:75%}
+.blk.on{opacity:1}
+.blk .bt{display:block;font:800 15px/1 var(--f);font-stretch:75%}
+.blk .bn{display:block;font:800 12.5px/1.08 var(--f);font-stretch:75%;text-transform:uppercase;margin-top:2px}
+.blk i{display:block;font:600 11px var(--f);font-style:normal;margin-top:2px}
+.blk.part{background:transparent;border:1.5px dashed var(--c);padding:0;opacity:1}
+.blk.part .seg{position:absolute;left:0;right:0;background:var(--c);color:var(--t);border-radius:6px;padding:4px 6px;overflow:hidden}
+.bh{display:flex;align-items:center;gap:4px;min-height:17px}
+.ck2{margin-left:auto;flex:none;width:17px;height:17px;border-radius:50%;background:#000;color:var(--c);font:700 11px/17px var(--f);text-align:center}
+.cf{flex:none;background:#e5212b;color:#fff;border-radius:5px;font:700 10px/1 var(--f);padding:3px 4px}
+.fr{flex:none;background:#000;color:#fff;border-radius:5px;font:700 10px/1 var(--f);padding:3px 5px}
+.wm{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.wm[hidden],#ws[hidden]{display:none}
+.wb{max-width:420px;text-align:center}
+.wb img{max-height:70vh;max-width:100%;border-radius:14px;border:1px solid #333}
+.wb .act{justify-content:center}
+.sg2{background:transparent;color:var(--or);border:1.5px solid var(--or);border-radius:10px;padding:7px 12px;font:700 13px var(--f);cursor:pointer}
+.hint{position:absolute;top:14px;left:56px;right:12px;color:var(--mut);font-size:14px}
+.legend{margin:10px 2px 0;color:var(--mut);font-size:12.5px}
+.empty{color:var(--mut);font-size:14px;padding:6px 0}
+#sum{max-width:1280px;margin:6px auto 30px;padding:0 clamp(14px,3vw,28px)}
+#sum .panel+.panel{margin-top:16px}
+#sum ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+#sum li{display:flex;align-items:center;gap:14px;padding:10px 14px;background:#141414;border:1px solid #232323;border-left:5px solid var(--or);border-radius:10px;font:800 19px/1.1 var(--f);font-stretch:75%;text-transform:uppercase;flex-wrap:wrap}
+#sum li .h{font:800 32px/1 var(--f);font-stretch:75%;min-width:96px;color:#fff}
+#sum li .h i{display:block;font:500 12px var(--f);text-transform:none;font-stretch:100%;color:var(--mut);margin-top:3px}
+#sum li small{margin-left:auto;font:500 13px var(--f);font-stretch:100%;text-transform:none;color:var(--mut)}
+.w{background:#e5212b;color:#fff;padding:2px 7px;border-radius:6px;font:600 12px var(--f);font-stretch:100%;text-transform:none;display:inline-block;margin-left:4px}
+.act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.act button{background:var(--or);color:#000;border:0;border-radius:10px;padding:11px 16px;font:800 14px var(--f);cursor:pointer}
+.act button.g{background:#222;color:var(--tx)}
+.pair{background:#141414;border:1px solid #3a2a14;border-radius:12px;padding:12px 14px;margin-top:12px}
+.pt{font:700 14px var(--f);color:var(--or);margin-bottom:6px}
+.pr{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:3px 0;color:var(--mut);font-size:14px}
+.pr b{font:800 17px var(--f);font-stretch:75%;text-transform:uppercase;color:#fff}
+.pr em{font-style:normal;color:var(--or);font-weight:700}
+.pr u{text-decoration:none;font:800 17px var(--f);font-stretch:75%;color:var(--or)}
+.pair input[type=range]{width:100%;margin:12px 0 2px;accent-color:var(--or)}
+.pair small{color:var(--mut)}
+.pair button,.chip button{background:#2a2a2a;color:var(--tx);border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font:700 13px var(--f);margin-top:8px}
+textarea{width:100%;background:#111;color:var(--tx);border:1px solid #2a2a2a;border-radius:10px;padding:10px;font:12px ui-monospace,Menlo,monospace;margin-top:12px}
+h3{margin:20px 0 0;font:800 14px var(--f);color:var(--or);text-transform:uppercase;letter-spacing:1px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#161616;border:1px solid #2a2a2a;border-radius:20px;padding:4px 6px 4px 12px;margin:10px 8px 0 0;font-size:13px}
+.chip button{margin:0;padding:3px 9px}
+footer{border-top:1px solid var(--line);color:var(--mut);padding:26px clamp(14px,3vw,28px);font-size:13px}
+footer div{max-width:760px;margin:auto}footer p{margin:0 0 8px}footer .fb{color:var(--or);font:800 14px var(--f);font-stretch:75%;text-transform:uppercase;letter-spacing:1px}
+.tabbar{display:none}
+@media(max-width:860px){
+main{grid-template-columns:1fr;padding:12px}
+.pane{display:none}
+body[data-v=list] #pList,body[data-v=grid] #pGrid,body[data-v=sum] #sum{display:block}
+#sum{padding:12px;margin:0}
+#list{max-height:none}
+#tl{max-height:calc(100vh - 230px)}
+.brand span{display:none}
+footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(10,10,10,.96);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));gap:8px}
+.tabbar button{flex:1;background:#161616;color:var(--tx);border:0;border-radius:12px;padding:12px 6px;font:800 14px var(--f);cursor:pointer}
+.tabbar button.on{background:var(--or);color:#000}
+#sum li .h{min-width:84px;font-size:28px}
+}
+</style>
+</head>
+<body data-v="grid">
+<header class="top"><div class="brand"><b>12.12</b><span>Festival Submundo 808’26 · meu roteiro</span></div><label class="me">Seu nome <input id="nm" maxlength="20" placeholder="ex: Lucas"></label></header>
+<main>
+<section class="pane" id="pList"><div class="panel"><h2>Escolher DJs</h2><div class="tabs" id="tabs"></div><input type="search" id="q" placeholder="Buscar DJ…"><div id="list"></div></div></section>
+<section class="pane" id="pGrid"><div class="panel"><div class="ph"><h2>Grade do dia</h2><div class="sg"><button id="m1">Todos os sets</button><button id="m2">Só o meu rolê</button></div><button class="sg2" id="wp2">Papel de parede</button></div><div id="tl"></div><p class="legend">Toque num set para marcar ✓ · ✂ = você vê só um trecho · ⚠ = bate com outro set (no topo de cada set) · letras = amigos que vão</p></div></section>
+</main>
+<section id="sum" class="pane"><div class="panel"><h2>Meu roteiro, na ordem</h2><div id="sumc"></div><div id="pairs"></div><div class="act"><button id="wp">Gerar papel de parede</button></div></div>
+<div class="panel"><h2>Exportar e juntar com os amigos</h2>
+<div class="act" style="margin-top:0"><button id="ex">Exportar meu roteiro</button><button class="g" id="clr">Limpar tudo</button></div>
+<textarea id="out" readonly rows="7" hidden></textarea><div id="exmsg" class="empty"></div>
+<h3>Roteiro de amigos</h3>
+<textarea id="imp" rows="3" placeholder="Cole aqui o roteiro exportado pelo seu amigo"></textarea>
+<div class="act"><button id="im">Adicionar amigo na linha do tempo</button></div><div id="immsg" class="empty"></div><div id="fl"></div></div></section>
+<footer><div><p class="fb">Projeto de fã, sem vínculo oficial</p><p>Este site não foi criado, apoiado ou endossado pelo Festival Submundo 808, pelos seus organizadores, artistas ou patrocinadores. É só uma ferramenta feita por fãs para ajudar a galera a organizar o rolê.</p><p>Desenvolvido por <b style="color:#fff">Thaimerson</b>.</p><p>Nomes, marcas e a programação pertencem aos seus respectivos donos. Os horários seguem o line-up divulgado e podem mudar: confira sempre os canais oficiais do festival.</p></div></footer>
+<div class="wm" id="wm" hidden><div class="wb"><img id="wi" alt="Papel de parede do seu rolê"><div class="act"><button id="ws">Salvar imagem</button><button class="g" id="wx">Fechar</button></div><p class="empty" id="wh"></p></div></div>
+<nav class="tabbar"><button data-v="list">Escolher</button><button data-v="grid">Grade</button><button data-v="sum">Meu roteiro<span id="cnt"></span></button></nav>
+<script>
+const ST={S:{n:'Submundo',c:'#f9a043',t:'#0a0a0a'},F:{n:'Fluxo',c:'#ffffff',t:'#0a0a0a'},R:{n:'Rua',c:'#f07c2e',t:'#0a0a0a'},T:{n:'Tomahouse',c:'#d4d4d4',t:'#0a0a0a'}};
+const RAW={
+S:[['Cais Niara','16:00'],['Plebeu b2b Gabreuls','16:50'],['Tormenta','17:40'],['Sati Marconex','18:30'],['Ramemes','19:20'],['Leo da 17','20:10'],['Ray b2b RD da DZ7','21:00'],['Clei','21:50'],['Christopher Luz','22:40'],['Petrus','23:35'],['Th4ys','00:30'],['Kenan e Kel','01:25'],['GP da ZL','02:20'],['Clementaum','03:15'],['Brum b2b Day do Carmo','04:10'],['','05:05']],
+F:[['Blackat','17:00'],['Letts','17:50'],['Gab b2b Kohuru','18:40'],['Pétala b2b Lavs','19:30'],['Rafael Rosa','20:20'],['+1 Baile','21:10'],['Missiatto','22:00'],['Deekapz','22:50'],['Caio Prince','23:45'],['Tresk','00:40'],['Novin','01:35'],['Mu540','02:30'],['Magia','03:25'],['Showcase Ritmo Delas','04:20'],['Bruno Prado','05:15'],['','06:15']],
+R:[['Dorom b2b Pedro Neves','18:00'],['Majestade Babilônia','18:45'],['Lara Sanches b2b THR','19:30'],['Keu b2b JLZ','20:15'],['Freshprincedabahia','21:00'],['Thiago Martins','21:45'],['Yuri Dimc b2b Clandestina','22:30'],['Alexia b2b Turin','23:15'],['Rugal','00:00'],['Pablo RB b2b Nathan RV','00:45'],['Trindade','01:30'],['Os Menino da Umbrella','02:15'],['Irmãos Metralha','03:00'],['Rafinha DZ7 b2b Muttley','03:45'],['Pedro Bala b2b Jeje da ZS','04:30'],['Mavi b2b Kaim','05:15'],['','06:15']],
+T:[['Chediak','18:00'],['Alirio','19:05'],['Bassan','20:10'],['D.Silvestre','21:15'],['Badsista','22:20'],['Novin b2b Clei','23:40'],['Victor Lou','01:00'],['Adame b2b Totten','02:35'],['Guss','03:55'],['Halc part. MC ZL','05:00'],['','06:00']]};
+const m=t=>{let[h,i]=t.split(':').map(Number);return(h<16?h+24:h)*60+i-960};
+const fmt=x=>{let t=(x+960)%1440;return String(Math.floor(t/60)).padStart(2,'0')+'h'+String(t%60).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DJS=[];
+for(const k in RAW){const a=RAW[k];for(let i=0;i<a.length-1;i++)DJS.push({id:k+i,st:k,name:a[i][0],s:m(a[i][1]),e:m(a[i+1][1])})}
+DJS.sort((a,b)=>a.s-b.s);
+const by=Object.fromEntries(DJS.map(d=>[d.id,d]));
+const $=id=>document.getElementById(id);
+let sel=new Set(),cuts={},name='',friends=[],flt='ALL',PX=1.1,TOT=900;
+try{const v=JSON.parse(localStorage.getItem('sel808b')||'{}');(v.s||[]).forEach(i=>by[i]&&sel.add(i));cuts=v.c||{};name=v.n||'';friends=v.f||[]}catch(e){}
+function save(){try{localStorage.setItem('sel808b',JSON.stringify({s:[...sel],c:cuts,n:name,f:friends}))}catch(e){}}
+function toggle(id){if(sel.has(id)){sel.delete(id);for(const k in cuts)if(k.split('|').includes(id))delete cuts[k]}else sel.add(id);save();render()}
+function eff(ids,c){const o={};ids.forEach(i=>{if(by[i])o[i]={d:by[i],s:by[i].s,e:by[i].e,t:false}});
+for(const k in c){const[a,b]=k.split('|');if(o[a]&&o[b]){if(c[k]<o[a].e){o[a].e=c[k];o[a].t=true}if(c[k]>o[b].s){o[b].s=c[k];o[b].t=true}}}
+return Object.values(o).filter(x=>x.e>x.s).sort((x,y)=>x.s-y.s||x.e-y.e)}
+function pairs(ids){const a=ids.map(i=>by[i]).filter(Boolean).sort((x,y)=>x.s-y.s||x.e-y.e),p=[];
+for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)if(a[j].s<a[i].e)p.push([a[i],a[j]]);return p}
+function lanes(it){let ce=-1,g=[],gs=[];it.forEach(x=>{if(x.s>=ce){g=[];gs.push(g);ce=x.e}else ce=Math.max(ce,x.e);g.push(x)});
+gs.forEach(g=>{const l=[];g.forEach(x=>{let k=l.findIndex(v=>v<=x.s);if(k<0){k=l.length;l.push(0)}l[k]=x.e;x.l=k});g.forEach(x=>{x.n=l.length;x.bad=g.some(o=>o!==x&&o.s<x.e&&x.s<o.e)})})}
+function tabs(){const t=$('tabs');t.innerHTML='';[['ALL','Todos']].concat(Object.keys(ST).map(k=>[k,ST[k].n])).forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.className=flt===k?'on':'';b.onclick=()=>{flt=k;render()};t.appendChild(b)})}
+function list(){const q=$('q').value.toLowerCase(),l=$('list');l.innerHTML='';
+DJS.filter(d=>(flt==='ALL'||d.st===flt)&&d.name.toLowerCase().includes(q)).forEach(d=>{
+const e=document.createElement('div');e.className='dj'+(sel.has(d.id)?' sel':'');e.style.borderLeftColor=ST[d.st].c;e.draggable=true;
+e.innerHTML='<span class="tm">'+fmt(d.s)+'</span><div class="t">'+d.name+'<small>'+ST[d.st].n+' · até '+fmt(d.e)+'</small></div><span class="ck">'+(sel.has(d.id)?'✓':'+')+'</span>';
+e.ondragstart=ev=>{ev.dataTransfer.setData('text/plain',d.id)};e.onclick=()=>toggle(d.id);l.appendChild(e)})}
+function people(){return[{n:name||'Eu',ids:[...sel],c:cuts,me:1}].concat(friends.filter(f=>f.on!==false).map(f=>({n:f.n,ids:f.s,c:f.c||{}})))}
+let mode='all';
+function timeline(){const t=$('tl'),kt=t.scrollTop,kl=t.scrollLeft,E={};eff([...sel],cuts).forEach(x=>E[x.d.id]=x);
+const it=Object.values(E),conf=new Set();it.forEach(x=>{if(it.some(o=>o!==x&&o.s<x.e&&x.s<o.e))conf.add(x.d.id)});
+let h='<div class="gh"><div class="gc0"></div>'+Object.keys(ST).map(k=>'<div class="gs" style="border-color:'+ST[k].c+'">'+ST[k].n+'</div>').join('')+'</div><div class="gb" style="height:'+TOT*PX+'px"><div class="ax">';
+for(let k=16;k<=30;k++)h+='<span style="top:'+(k-16)*60*PX+'px">'+String(k%24).padStart(2,'0')+'h</span>';
+h+='</div>';
+Object.keys(ST).forEach(k=>{h+='<div class="col">';
+DJS.filter(d=>d.st===k&&(mode==='all'||sel.has(d.id))).forEach(d=>{
+const on=sel.has(d.id),x=E[d.id],tr=on&&x&&x.t,fr=friends.filter(f=>f.on!==false&&f.s.includes(d.id)).map(f=>esc(f.n.trim().charAt(0).toUpperCase()));
+const body=(s,e)=>'<div class="bh"><b class="bt">'+fmt(s)+'</b>'+(on&&conf.has(d.id)?'<span class="cf">⚠</span>':'')+(fr.length?'<span class="fr">'+fr.join(' ')+'</span>':'')+(on?'<span class="ck2">✓</span>':'')+'</div><span class="bn">'+d.name+'</span>'+(tr?'<i>✂ até '+fmt(e)+'</i>':'');
+h+='<div class="blk'+(on?' on':'')+(tr?' part':'')+(conf.has(d.id)?' bad':'')+'" data-id="'+d.id+'" style="top:'+d.s*PX+'px;height:'+(d.e-d.s)*PX+'px;--c:'+ST[k].c+';--t:'+ST[k].t+'">'
++(tr?'<div class="seg" style="top:'+(x.s-d.s)*PX+'px;height:'+(x.e-x.s)*PX+'px">'+body(x.s,x.e)+'</div>':body(d.s,d.e))
++'</div>'});
+h+='</div>'});
+h+='</div>';if(mode==='mine'&&!sel.size)h+='<div class="hint" style="position:absolute;top:70px">Nada marcado ainda. Volte para “Todos os sets” e toque nos DJs.</div>';
+t.innerHTML=h;t.scrollTop=kt;t.scrollLeft=kl}
+function summary(){const it=eff([...sel],cuts),c=$('sumc');
+if(!it.length){c.innerHTML='<div class="empty">Escolha pelo menos um DJ para ver o roteiro.</div>';return}
+const ol=document.createElement('ol');
+it.forEach((x,i)=>{const d=x.d,cf=it.filter(o=>o!==x&&o.s<x.e&&x.s<o.e),fr=friends.filter(f=>f.on!==false&&f.s.includes(d.id)).map(f=>esc(f.n));
+const li=document.createElement('li');li.style.borderLeftColor=ST[d.st].c;
+li.innerHTML='<span>'+(i+1)+'.</span><span class="h">'+fmt(x.s)+'<i>até '+fmt(x.e)+'</i></span><span>'+d.name+(x.t?' ✂':'')+(cf.length?' <span class="w">⚠ bate com '+cf.map(o=>o.d.name).join(', ')+'</span>':'')+(fr.length?' <span class="w">🤝 com '+fr.join(', ')+'</span>':'')+'</span><small>'+ST[d.st].n+'</small>';ol.appendChild(li)});
+c.innerHTML='';c.appendChild(ol)}
+function pairsUI(){const box=$('pairs');box.innerHTML='';
+pairs([...sel]).forEach(([a,b])=>{const k=a.id+'|'+b.id,lo=b.s,hi=Math.min(a.e,b.e),el=document.createElement('div');el.className='pair';
+if(!(k in cuts)){el.innerHTML='<div class="pt">Conflito: esses dois sets se sobrepõem</div><div class="pr"><b>'+a.name+'</b><span>começa '+fmt(a.s)+' · termina '+fmt(a.e)+'</span></div><div class="pr"><b>'+b.name+'</b><span>começa '+fmt(b.s)+' · termina '+fmt(b.e)+'</span></div>';
+const bt=document.createElement('button');bt.textContent='Ver um pouco dos dois';bt.onclick=()=>{cuts[k]=Math.min(hi,Math.max(lo,Math.round((lo+hi)/10)*5));save();render()};el.appendChild(bt)}
+else{const c='<u class="cv">'+fmt(cuts[k])+'</u>';
+el.innerHTML='<div class="pt">Dividindo: você vê um pouco de cada</div><div class="pr"><em>1º</em><b>'+a.name+'</b><span>começa '+fmt(a.s)+' · termina '+c+'</span></div><div class="pr"><em>2º</em><b>'+b.name+'</b><span>começa '+c+' · termina '+fmt(b.e)+'</span></div><small>Arraste para escolher a hora da troca</small>';
+const r=document.createElement('input');r.type='range';r.min=lo;r.max=hi;r.step=5;r.value=cuts[k];
+r.oninput=()=>{cuts[k]=+r.value;el.querySelectorAll('.cv').forEach(u=>u.textContent=fmt(cuts[k]));timeline();summary()};r.onchange=save;el.appendChild(r);
+const bt=document.createElement('button');bt.textContent='Desfazer divisão';bt.onclick=()=>{delete cuts[k];save();render()};el.appendChild(bt)}
+box.appendChild(el)})}
+function friendsUI(){const f=$('fl');f.innerHTML='';friends.forEach((fr,i)=>{const c=document.createElement('span');c.className='chip';
+c.innerHTML='<label><input type="checkbox" '+(fr.on!==false?'checked':'')+'> '+esc(fr.n)+'</label>';
+c.querySelector('input').onchange=e=>{fr.on=e.target.checked;save();render()};
+const x=document.createElement('button');x.textContent='×';x.onclick=()=>{friends.splice(i,1);save();render()};c.appendChild(x);f.appendChild(c)})}
+function render(){tabs();list();timeline();summary();pairsUI();friendsUI();$('m1').className=mode==='all'?'on':'';$('m2').className=mode==='mine'?'on':'';document.querySelectorAll('.tabbar button').forEach(b=>b.className=b.dataset.v===document.body.dataset.v?'on':'');$('cnt').textContent=sel.size?' ('+sel.size+')':''}
+$('q').oninput=list;
+$('nm').value=name;$('nm').oninput=e=>{name=e.target.value;save();timeline()};
+const tl=$('tl');tl.ondragover=e=>{e.preventDefault();tl.classList.add('over')};tl.ondragleave=()=>tl.classList.remove('over');
+tl.ondrop=e=>{e.preventDefault();tl.classList.remove('over');const id=e.dataTransfer.getData('text/plain');if(by[id]&&!sel.has(id)){sel.add(id);save();render()}};
+$('clr').onclick=()=>{sel.clear();cuts={};save();render()};
+$('ex').onclick=async()=>{const M=$('exmsg');
+if(!name.trim()){M.textContent='Coloque seu nome lá em cima antes de exportar.';$('nm').focus();return}
+if(!sel.size){M.textContent='Escolha pelo menos um DJ primeiro.';return}
+const it=eff([...sel],cuts),code='ROTEIRO808:'+btoa(unescape(encodeURIComponent(JSON.stringify({n:name.trim(),s:[...sel],c:cuts}))));
+const tx='🎧 Roteiro de '+name.trim()+' – Festival Submundo 808’26 (12.12)\n'+it.map((x,i)=>(i+1)+'. '+fmt(x.s)+' – '+fmt(x.e)+' | '+x.d.name+' ('+ST[x.d.st].n+')'+(x.t?' ✂':'')).join('\n')+'\n\nPara ver junto no site, cole esta linha em “Roteiro de amigos”:\n'+code;
+const o=$('out');o.hidden=false;o.value=tx;o.select();
+try{await navigator.clipboard.writeText(tx);M.textContent='Copiado! É só colar no WhatsApp.'}catch(e){M.textContent='Selecione e copie o texto acima.'}};
+$('im').onclick=()=>{const M=$('immsg'),r=$('imp').value.match(/ROTEIRO808:([A-Za-z0-9+\/=]+)/);
+if(!r){M.textContent='Não achei o código ROTEIRO808 no texto colado.';return}
+try{const o=JSON.parse(decodeURIComponent(escape(atob(r[1])))),s=(o.s||[]).filter(i=>by[i]);if(!o.n||!s.length)throw 0;
+const c={};for(const k in o.c||{}){const[a,b]=k.split('|');if(s.includes(a)&&s.includes(b)&&isFinite(o.c[k]))c[k]=+o.c[k]}
+const nm=String(o.n).slice(0,20);friends=friends.filter(f=>f.n!==nm);friends.push({n:nm,s,c,on:true});save();$('imp').value='';M.textContent=nm+' adicionado!';render()}
+catch(e){M.textContent='Código inválido, peça para exportar de novo.'}};
+let WPC=null,DL=null;
+try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+async function wallpaper(){
+const W=1080,H=2340,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F='"Bricolage Grotesque",system-ui,sans-serif';
+try{await document.fonts.load('800 40px "Bricolage Grotesque"');await document.fonts.load('500 30px "Bricolage Grotesque"')}catch(e){}
+x.fillStyle='#000';x.fillRect(0,0,W,H);
+const g=x.createRadialGradient(W/2,H,0,W/2,H,1000);g.addColorStop(0,'rgba(249,160,67,.28)');g.addColorStop(1,'rgba(249,160,67,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+const fit=(t,mw,fs,wt,mn)=>{while(fs>mn){x.font=wt+' '+fs+'px '+F;if(x.measureText(t).width<=mw)break;fs-=2}x.font=wt+' '+fs+'px '+F;return fs};
+const it=eff([...sel],cuts),n=it.length;x.textBaseline='alphabetic';
+try{x.letterSpacing='3px'}catch(e){}
+x.fillStyle='#f9a043';x.font='700 28px '+F;x.fillText('FESTIVAL SUBMUNDO 808’26 · 12.12',70,730);
+try{x.letterSpacing='0px'}catch(e){}
+x.fillStyle='#fff';const nm=name.trim();fit(nm?('ROLÊ DO '+nm.toUpperCase()):'MEU ROLÊ',940,96,800,48);x.fillText(nm?('ROLÊ DO '+nm.toUpperCase()):'MEU ROLÊ',70,830);
+x.fillStyle='#8a8a8a';x.font='500 28px '+F;x.fillText(n+(n===1?' set':' sets')+' · do primeiro ao último',70,878);
+const top=930,bot=2130,cols=n>13?2:1,rows=Math.ceil(n/cols),rh=Math.min(124,(bot-top)/rows),cg=36,cw=(W-140-(cols-1)*cg)/cols;
+it.forEach((o,i)=>{const col=Math.floor(i/rows),r=i%rows,X=70+col*(cw+cg),Y=top+r*rh,d=o.d;
+x.fillStyle=ST[d.st].c;x.fillRect(X,Y+10,8,rh-24);
+const tf=Math.min(68,rh*.52);x.fillStyle='#fff';x.font='800 '+tf+'px '+F;const tw=x.measureText('00h00').width;x.fillText(fmt(o.s),X+26,Y+rh*.56);
+const nx=X+26+tw+24,mw=X+cw-nx;x.fillStyle='#fff';fit(d.name.toUpperCase(),mw,Math.min(46,rh*.36),800,20);x.fillText(d.name.toUpperCase(),nx,Y+rh*.46);
+const cf=it.some(q=>q!==o&&q.s<o.e&&o.s<q.e);x.fillStyle=cf?'#ff6b5e':'#8a8a8a';const sf=Math.min(26,rh*.22);x.font='500 '+sf+'px '+F;
+x.fillText(ST[d.st].n+' · até '+fmt(o.e)+(o.t?' ✂':'')+(cf?' · ⚠ bate':''),nx,Y+rh*.78);
+x.fillStyle='#1c1c1c';x.fillRect(X,Y+rh-4,cw,2)});
+if(!n){x.fillStyle='#8a8a8a';x.font='500 34px '+F;x.fillText('Nenhum DJ marcado ainda.',70,top+40)}
+x.fillStyle='#6a6a6a';x.font='500 26px '+F;x.textAlign='center';x.fillText('Projeto de fã · feito por Thaimerson',W/2,2250);x.textAlign='left';
+return c}
+function flash(b,t){const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1800)}
+async function openWP(b){if(!sel.size){flash(b,'Marque um DJ primeiro');return}
+const o=b.textContent;b.textContent='Gerando…';WPC=await wallpaper();b.textContent=o;
+$('wi').src=WPC.toDataURL('image/png');$('wh').textContent=DL?'Salve e coloque como papel de parede. Se não salvar, segure a imagem.':'Segure a imagem e escolha “Salvar imagem”.';$('ws').hidden=!DL;$('wm').hidden=false}
+$('wp').onclick=e=>openWP(e.currentTarget);$('wp2').onclick=e=>openWP(e.currentTarget);$('wx').onclick=()=>{$('wm').hidden=true};
+$('wm').onclick=e=>{if(e.target===$('wm'))$('wm').hidden=true};
+$('ws').onclick=()=>{if(!DL||!WPC)return;WPC.toBlob(async bl=>{try{await DL.save({filename:'meu-role-submundo-808.png',data:bl});$('wh').textContent='Salvo! Agora é só colocar como papel de parede.'}catch(e){$('wh').textContent=(e&&e.code==='declined')?'Sem problema, é só tentar de novo.':'Não consegui salvar aqui. Segure a imagem e escolha “Salvar imagem”.'}},'image/png')};
+tl.onclick=e=>{const b=e.target.closest('.blk');if(b)toggle(b.dataset.id)};
+$('m1').onclick=()=>{mode='all';render()};$('m2').onclick=()=>{mode='mine';render()};
+document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>{document.body.dataset.v=b.dataset.v;window.scrollTo(0,0);render()});
+render();
+</script>
+</body>
+</html>
