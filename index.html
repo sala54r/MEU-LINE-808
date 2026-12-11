@@ -3,11 +3,26 @@
 <head>
 <meta charset="utf-8">
 <title>Meu roteiro – Festival Submundo 808’26</title>
-<meta name="description" content="Monte o seu roteiro do Festival Submundo 808’26 (12.12): escolha os DJs dos 4 palcos, resolva conflitos de horário e gere um papel de parede com o seu lineup. Projeto de fã, sem vínculo oficial.">
+<meta name="description" content="Escolha os DJs, resolva os conflitos de horário e gere o seu lineup em papel de parede. Projeto de fã do Festival Submundo 808’26 (12.12), sem vínculo oficial.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://sala54r.github.io/MEU-LINE-808/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23000'/%3E%3Ctext x='50' y='67' font-size='46' font-weight='700' text-anchor='middle' fill='%23f9a043' font-family='Arial,sans-serif'%3E808%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Meu roteiro – Festival Submundo 808’26">
-<meta property="og:description" content="Escolha os DJs, resolva os conflitos de horário e gere seu lineup em papel de parede. Projeto de fã.">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Meu lineup · Submundo 808’26">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Meu lineup – Festival Submundo 808’26">
+<meta property="og:description" content="Escolha os DJs, resolva os conflitos de horário e gere o seu lineup em papel de parede. Projeto de fã do Festival Submundo 808’26 (12.12), sem vínculo oficial.">
+<meta property="og:url" content="https://sala54r.github.io/MEU-LINE-808/">
+<meta property="og:image" content="https://sala54r.github.io/MEU-LINE-808/capa.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Grade de palcos SUB, FLX, RUA e TMH com o texto Meu Lineup">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meu lineup – Festival Submundo 808’26">
+<meta name="twitter:description" content="Escolha os DJs, resolva os conflitos de horário e gere seu lineup em papel de parede.">
+<meta name="twitter:image" content="https://sala54r.github.io/MEU-LINE-808/capa.png">
+<meta name="twitter:image:alt" content="Grade de palcos SUB, FLX, RUA e TMH com o texto Meu Lineup">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400..700&display=swap">
 <style>
@@ -165,13 +180,24 @@ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .blk{padding:4px 7px}
 .sr{margin-top:10px}.sl{font-size:13px;color:#bbb;line-height:1.4}.sl b{color:#fff}.sl u{text-decoration:none;color:var(--or);font-weight:700}
 .pbtn{flex-wrap:wrap}.pbtn .ch1{flex:1 1 30%}
+.dj.sel{background:color-mix(in srgb,var(--c) 16%,#141414);border-color:color-mix(in srgb,var(--c) 50%,#232323)}
+.dj.sel .ck{background:var(--c);border-color:var(--c);color:#0a0a0a}
+.tabs button.on{background:var(--c,var(--or));border-color:var(--c,var(--or));color:#0a0a0a}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04);background:color-mix(in srgb,var(--c) 30%,#141414)}100%{transform:scale(1)}}
+.pane{min-width:0}
+main{grid-template-columns:340px minmax(0,1fr)}
+.dj{min-height:72px}
+.dj .t .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dj small.sm{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+.w{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}.w svg{flex:none;width:14px;height:14px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body data-v="grid">
 <header class="top"><div class="brand"><b>12.12</b><span>Festival Submundo 808’26 · meu roteiro</span></div><div class="tr2"><button class="how" id="how">Como usar</button><button class="clr2" id="clr2">Limpar tudo</button><label class="me">Seu nome <input id="nm" maxlength="20" placeholder="ex: Lucas"></label></div></header>
 <main>
 <section class="pane" id="pList"><div class="panel"><h2>Escolher DJs</h2><div class="tabs" id="tabs"></div><input type="search" id="q" placeholder="Buscar DJ…"><div id="list"></div></div></section>
-<section class="pane" id="pGrid"><div class="panel"><div class="ph"><h2>Grade do dia</h2><div class="sg"><button id="m1">Todos os sets</button><button id="m2">Só o meu rolê</button></div><button class="sg2" id="wp2">Papel de parede</button></div><div class="lg" id="lg"></div><div class="cfb" id="cfb" hidden></div><div id="tl"></div><p class="legend">Toque num set para marcar ✓ · ✂ = você vê só um trecho · ⚠ = bate com outro set (no topo de cada set) · letras = amigos que vão</p></div></section>
+<section class="pane" id="pGrid"><div class="panel"><div class="ph"><h2>Grade do dia</h2><div class="sg"><button id="m1">Todos os sets</button><button id="m2">Só o meu rolê</button></div><button class="sg2" id="wp2">Papel de parede</button></div><div class="lg" id="lg"></div><div class="cfb" id="cfb" hidden></div><div id="tl"></div><p class="legend">Toque num set para marcar ✓ · ✂ = você vê só um trecho · ícone ! = bate com outro set · letras = amigos que vão</p></div></section>
 </main>
 <section id="sum" class="pane"><div class="panel"><h2>Meu roteiro, na ordem</h2><div id="sumc"></div><div id="pairs"></div><div class="act"><button id="wp">Gerar papel de parede</button><button type="button" class="tipb">💡 Dica<span class="tipt">Use como papel de parede da tela de bloqueio e veja o roteiro sem desbloquear o celular toda hora.</span></button></div></div>
 <div class="panel"><h2>Exportar e juntar com os amigos</h2>
@@ -180,7 +206,7 @@ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 <h3>Roteiro de amigos</h3>
 <textarea id="imp" rows="3" placeholder="Cole aqui o roteiro exportado pelo seu amigo"></textarea>
 <div class="act"><button id="im">Adicionar amigo na linha do tempo</button></div><div id="immsg" class="empty"></div><div id="fl"></div></div></section>
-<footer><div><p class="fb">Projeto de fã, sem vínculo oficial</p><p>Este site não foi criado, apoiado ou endossado pelo Festival Submundo 808, pelos seus organizadores, artistas ou patrocinadores. É só uma ferramenta feita por fãs para ajudar a galera a organizar o rolê.</p><p>Desenvolvido por <b style="color:#fff">Thaimerson</b>.</p><p>Nomes, marcas e a programação pertencem aos seus respectivos donos. Os horários seguem o line-up divulgado e podem mudar: confira sempre os canais oficiais do festival.</p><p class="ver">Versão v1.2.0</p></div></footer>
+<footer><div><p class="fb">Projeto de fã, sem vínculo oficial</p><p>Este site não foi criado, apoiado ou endossado pelo Festival Submundo 808, pelos seus organizadores, artistas ou patrocinadores. É só uma ferramenta feita por fãs para ajudar a galera a organizar o rolê.</p><p>Desenvolvido por <b style="color:#fff">Thaimerson</b>.</p><p>Nomes, marcas e a programação pertencem aos seus respectivos donos. Os horários seguem o line-up divulgado e podem mudar: confira sempre os canais oficiais do festival.</p><p class="ver">Versão v1.2.2</p></div></footer>
 <div id="tour" hidden><div id="tt"></div><p id="tp"></p><span id="tc"></span><div class="act"><button id="tn">Próximo</button><button id="tb">Voltar</button><button class="g" id="tx">Pular</button></div></div>
 <div class="wm" id="wm" hidden><button class="wcl" id="wcl" aria-label="Fechar">✕</button><div class="wb"><img id="wi" alt="Papel de parede do seu rolê"><div class="act"><button id="ws">Salvar imagem</button><button class="g" id="wx">Fechar</button><button type="button" class="tipb">💡 Dica<span class="tipt">Coloque como papel de parede da tela de bloqueio e consulte o roteiro sem desbloquear o celular toda hora.</span></button></div><p class="empty" id="wh"></p></div></div>
 <nav class="tabbar"><button data-v="list">Escolher</button><button data-v="grid">Grade</button><button data-v="sum">Meu roteiro<span id="cnt"></span></button></nav>
@@ -211,7 +237,7 @@ function pairs(ids){const a=ids.map(i=>by[i]).filter(Boolean).sort((x,y)=>x.s-y.
 for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)if(a[j].s<a[i].e)p.push([a[i],a[j]]);return p}
 function lanes(it){let ce=-1,g=[],gs=[];it.forEach(x=>{if(x.s>=ce){g=[];gs.push(g);ce=x.e}else ce=Math.max(ce,x.e);g.push(x)});
 gs.forEach(g=>{const l=[];g.forEach(x=>{let k=l.findIndex(v=>v<=x.s);if(k<0){k=l.length;l.push(0)}l[k]=x.e;x.l=k});g.forEach(x=>{x.n=l.length;x.bad=g.some(o=>o!==x&&o.s<x.e&&x.s<o.e)})})}
-function tabs(){const t=$('tabs');t.innerHTML='';[['ALL','Todos']].concat(Object.keys(ST).map(k=>[k,ST[k].n])).forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.className=flt===k?'on':'';if(ST[k])b.style.borderBottom='3px solid '+ST[k].c;b.onclick=()=>{flt=k;render()};t.appendChild(b)})}
+function tabs(){const t=$('tabs');t.innerHTML='';[['ALL','Todos']].concat(Object.keys(ST).map(k=>[k,ST[k].n])).forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.className=flt===k?'on':'';if(ST[k]){b.style.borderBottom='3px solid '+ST[k].c;b.style.setProperty('--c',ST[k].c)}b.onclick=()=>{flt=k;render()};t.appendChild(b)})}
 function people(){return[{n:name||'Eu',ids:[...sel],c:cuts,me:1}].concat(friends.filter(f=>f.on!==false).map(f=>({n:f.n,ids:f.s,c:f.c||{}})))}
 let mode='all';
 function timeline(){const t=$('tl'),kt=t.scrollTop,kl=t.scrollLeft,E={};eff([...sel],cuts).forEach(x=>E[x.d.id]=x);
@@ -234,7 +260,7 @@ if(!it.length){c.innerHTML='<div class="empty">Escolha pelo menos um DJ para ver
 const ol=document.createElement('ol');
 it.forEach((x,i)=>{const d=x.d,cf=it.filter(o=>o!==x&&o.s<x.e&&x.s<o.e),fr=friends.filter(f=>f.on!==false&&f.s.includes(d.id)).map(f=>esc(f.n));
 const li=document.createElement('li');li.style.borderLeftColor=ST[d.st].c;
-li.innerHTML='<span>'+(i+1)+'.</span><span class="h">'+fmt(x.s)+'<i>até '+fmt(x.e)+'</i></span><span>'+d.name+(x.t?' ✂':'')+(cf.length?' <span class="w">⚠ bate com '+cf.map(o=>o.d.name).join(', ')+'</span>':'')+(fr.length?' <span class="w">🤝 com '+fr.join(', ')+'</span>':'')+'</span><small>'+tg(d)+ST[d.st].n+'</small>';ol.appendChild(li)});
+li.innerHTML='<span>'+(i+1)+'.</span><span class="h">'+fmt(x.s)+'<i>até '+fmt(x.e)+'</i></span><span>'+d.name+(x.t?' ✂':'')+(cf.length?' <span class="w">'+WARN+'<span>bate com '+cf.map(o=>o.d.name).join(', ')+'</span></span>':'')+(fr.length?' <span class="w">🤝 com '+fr.join(', ')+'</span>':'')+'</span><small>'+tg(d)+ST[d.st].n+'</small>';ol.appendChild(li)});
 c.innerHTML='';c.appendChild(ol)}
 function tg(d){return'<span class="tg" style="background:'+ST[d.st].c+';color:'+ST[d.st].t+'">'+ST[d.st].a+'</span>'}
 function groups(ids){const a=ids.map(i=>by[i]).filter(Boolean).sort((x,y)=>x.s-y.s||x.e-y.e),gs=[];let cur=[],end=-1;
@@ -295,12 +321,14 @@ row.appendChild(mkBtn('Escolher um',choose));el.appendChild(row);el.appendChild(
 function pairsUI(){const box=$('pairs');box.innerHTML='';
 groups([...sel]).forEach(g=>{if(chain(g))box.appendChild(groupCard(g));else pairs(g.map(d=>d.id)).forEach(([a,b])=>box.appendChild(pairCard(a,b)))})}
 let LH=0,LW=0;
-function djEl(d){const e=document.createElement('div');e.className='dj'+(sel.has(d.id)?' sel':'');e.style.borderLeftColor=ST[d.st].c;e.draggable=true;
-e.innerHTML='<span class="tm">'+fmt(d.s)+'</span><div class="t">'+d.name+'<small class="sm">'+tg(d)+'<span>'+ST[d.st].n+'</span><span class="at">até '+fmt(d.e)+'</span></small></div><span class="ck">'+(sel.has(d.id)?'✓':'+')+'</span>';
+function djEl(d){const e=document.createElement('div');e.className='dj'+(sel.has(d.id)?' sel':'');e.style.borderLeftColor=ST[d.st].c;e.style.setProperty('--c',ST[d.st].c);e.draggable=true;
+e.innerHTML='<span class="tm">'+fmt(d.s)+'</span><div class="t"><span class="nm">'+d.name+'</span><small class="sm">'+tg(d)+'<span>'+ST[d.st].n+'</span><span class="at">até '+fmt(d.e)+'</span></small></div><span class="ck">'+(sel.has(d.id)?'✓':'+')+'</span>';
 e.ondragstart=ev=>{ev.dataTransfer.setData('text/plain',d.id)};e.onclick=()=>toggle(d.id);return e}
-function list(){const q=$('q').value.toLowerCase(),l=$('list');l.innerHTML='';const w=l.clientWidth;
-if(w&&(w!==LW||!LH)){LW=w;const t=document.createElement('div');t.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;display:flex;flex-direction:column;width:'+(w-6)+'px';DJS.forEach(d=>t.appendChild(djEl(d)));l.parentElement.appendChild(t);LH=Math.max(...[...t.children].map(c=>c.offsetHeight));t.remove()}
-DJS.filter(d=>(flt==='ALL'||d.st===flt)&&d.name.toLowerCase().includes(q)).forEach(d=>{const e=djEl(d);if(LH)e.style.minHeight=LH+'px';l.appendChild(e)})}
+let LK='';
+function list(){const q=$('q').value.toLowerCase(),l=$('list'),kt=l.scrollTop,ky=window.scrollY,w=l.clientWidth,key=flt+'|'+q,same=key===LK;LK=key;
+l.innerHTML='';
+DJS.filter(d=>(flt==='ALL'||d.st===flt)&&d.name.toLowerCase().includes(q)).forEach(d=>{const e=djEl(d);l.appendChild(e)});
+if(same){l.scrollTop=kt;if(Math.abs(window.scrollY-ky)>1)window.scrollTo(0,ky)}}
 function fitBlocks(t){t.querySelectorAll('.bn').forEach(el=>{const c=el.closest('.seg')||el.closest('.blk'),bad=()=>el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1||c.scrollHeight>c.clientHeight+1;let fs=11.5;
 while(bad()&&fs>8){fs-=.5;el.style.fontSize=fs+'px'}if(bad())el.style.wordBreak='break-all'})}
 window.addEventListener('resize',()=>{LH=0;clearTimeout(window._rz);window._rz=setTimeout(()=>{if(typeof list==='function')list()},150)});
@@ -353,9 +381,9 @@ const th=Math.min(50,rh*.34),ct=Y+rh*.06,tw=Math.min(52,rh*.36),tf=th*1.2,base=c
 vtag(X,Y+5,tw,rh-14,d.st);
 x.fillStyle='#fff';x.font='700 '+tf+'px '+F;const tx=X+tw+16,ts=fmt(o.s),tm=x.measureText(ts).width;x.fillText(ts,tx,base);
 const cf=it.some(q=>q!==o&&q.s<o.e&&o.s<q.e),sf=th*.55;x.font='400 '+sf+'px '+F;
-const full=(cf?'⚠ bate · ':'')+'até '+fmt(o.e)+(o.t?' ✂':''),short=cf?'⚠':'',ax=tx+tm+14;
-const at=ax+x.measureText(full).width<=X+cw?full:(ax+x.measureText(short).width<=X+cw?short:'');
-if(at){x.fillStyle=cf?'#ff7a6e':'#b0b0b0';x.fillText(at,ax,base)}
+const full=(cf?'bate · ':'')+'até '+fmt(o.e)+(o.t?' ✂':''),ax0=tx+tm+14,ax=ax0+(cf?sf*1.35:0);
+if(cf){const r=sf*.5,cx=ax0+r,cy=base-sf*.36;x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.strokeStyle='#0a0a0a';x.lineWidth=r*.28;x.lineCap='round';x.beginPath();x.moveTo(cx,cy-r*.5);x.lineTo(cx,cy+r*.12);x.stroke();x.fillStyle='#0a0a0a';x.beginPath();x.arc(cx,cy+r*.52,r*.15,0,7);x.fill()}
+if(ax+x.measureText(full).width<=X+cw){x.fillStyle=cf?'#ff8a7e':'#b0b0b0';x.font='400 '+sf+'px '+F;x.fillText(full,ax,base)}
 const av=cw-tw-16,N=d.name.toUpperCase(),SN='Palco '+ST[d.st].n,SEP='  •  ',nf0=Math.min(38,rh*.26);
 const fits=f=>{x.font='700 '+f+'px '+F;const a=x.measureText(N).width;x.font='400 '+f*.8+'px '+F;return a+x.measureText(SEP+SN).width<=av};
 let nf=nf0;while(nf>12&&!fits(nf))nf--;
