@@ -1,22 +1,28 @@
 # Meu Lineup · Festival Submundo 808’26
 
-Monte o seu roteiro do festival: escolha os DJs dos 4 palcos, resolva conflitos de horário, junte com o roteiro dos amigos e gere um **papel de parede** com o seu lineup.
+Planejador de roteiro criado por um fã para o **Festival Submundo 808’26 (12.12)**: escolher DJs dos 4 palcos, resolver conflitos de horário, juntar com o roteiro dos amigos e gerar um papel de parede com o lineup.
 
-> **Projeto de fã, sem vínculo oficial.** Este site não foi criado, apoiado ou endossado pelo festival, pelos organizadores, artistas ou patrocinadores. Horários e programação podem mudar: confira sempre os canais oficiais.
+> **Status:** esta página agora é uma **demonstração estática** com um recado de agradecimento. A ferramenta funcional segue em evolução para outros eventos e festivais. Novidades e o link oficial: [@thaimersonn no X](https://x.com/thaimersonn) · [@thaimerso no Instagram](https://www.instagram.com/thaimerso/).
 
-**Site:** https://sala54r.github.io/MEU-LINE-808/ · **Versão atual:** v1.3.1
+**Site:** https://sala54r.github.io/MEU-LINE-808/ · **Versão atual:** v2.0.0
+
+> **Projeto criado por um fã.** Esta página não é um canal oficial do festival e não representa seus organizadores, artistas ou patrocinadores. Horários e programação podem mudar: confira sempre os canais oficiais.
 
 ---
 
-## O que dá para fazer
+## O que é esta página
 
-- Escolher DJs por lista (com filtro por palco e busca) ou direto na **grade de palcos**.
-- Ver conflitos de horário e resolver: **ver um pouco de cada** (você define a hora da troca, em grupos de 2 ou mais DJs) ou **escolher só um**.
-- **Exportar** o roteiro em texto e **importar** o de amigos para ver todos lado a lado.
-- Gerar o **papel de parede** (1080×2340) com a lista abaixo da área do relógio, pensado para a tela de bloqueio.
-- Tutorial guiado ("Como usar") e uso confortável no celular.
+Uma única página (`index.html`) em HTML e CSS, **sem JavaScript**: ao fundo, uma captura estática de como o site funcionava; por cima, uma mensagem de agradecimento que não pode ser fechada. Um botão discreto "i" abre as informações legais e de direitos de uso.
 
-Tudo roda no navegador. O site não tem servidor próprio e não coleta dados: seus DJs marcados ficam salvos apenas no seu navegador (`localStorage`). As fontes vêm do Google Fonts.
+## O projeto em resumo
+
+- Escolha de DJs por lista (filtro por palco e busca) ou direto na grade de palcos.
+- Conflitos de horário: ver um pouco de cada DJ (grupos de 2 ou mais) ou escolher só um.
+- Exportar e importar roteiros de amigos.
+- Papel de parede 1080×2340 com a lista abaixo da área do relógio.
+- Tutorial guiado e versão mobile.
+
+Este repositório **não contém** o código da ferramenta funcional.
 
 ---
 
@@ -24,10 +30,10 @@ Tudo roda no navegador. O site não tem servidor próprio e não coleta dados: s
 
 © 2026 Thaimerson ([@thaimerso](https://www.instagram.com/thaimerso/)). Veja o arquivo [`LICENSE`](./LICENSE).
 
-Este projeto **não é código aberto**. O código está visível apenas para o site funcionar e para consulta.
+Este projeto **não é código aberto**. O código está visível apenas para a página funcionar e para consulta.
 
 ### Permitido, sem pedir nada
-- Usar o site e compartilhar o link.
+- Acessar a página e compartilhar o link.
 - Ler o código para estudo pessoal.
 
 ### Exige autorização **por escrito** do autor
@@ -53,7 +59,7 @@ A autorização é dada caso a caso, por escrito (uma resposta por mensagem vale
 
 ### Condições comuns quando houver autorização
 - Manter o crédito ao autor e o link para o perfil.
-- Manter o aviso de "projeto de fã, sem vínculo oficial" quando não for um site oficial.
+- Manter o aviso de "projeto criado por um fã" quando não for um site oficial.
 - Usar somente nomes, marcas e programações que você tenha direito de usar.
 - Não sublicenciar nem repassar a terceiros.
 - Usar apenas para a finalidade combinada.
@@ -63,27 +69,24 @@ Nomes do festival, artistas, palcos, marcas e a programação pertencem aos seus
 
 ---
 
-## Para quem mantém o site
-
-**Arquivos**
+## Arquivos
 
 | Arquivo | Para quê |
 |---|---|
-| `index.html` | O site inteiro (HTML, CSS e JavaScript em um arquivo só) |
+| `index.html` | A página (HTML e CSS, sem JavaScript) |
 | `capa.png` | Imagem de prévia para redes sociais (1200×630) |
 | `README.md` | Este documento |
 | `LICENSE` | Licença proprietária |
 
 **Publicar (GitHub Pages):** *Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)`*. Marque **Enforce HTTPS**.
 
-**Trocar o endereço das metatags:** no `index.html`, substitua `https://sala54r.github.io/MEU-LINE-808/` pelo endereço real (4 ocorrências).
-
-**Eventos:** os dados (nome, data, palcos, cores e line-up) ficam no bloco `EVENTS`, no começo do script. Com 2 ou mais eventos aparece um seletor no topo, e cada evento tem link direto em `/#id-do-evento`.
+**Endereço das metatags:** no `index.html`, substitua `https://sala54r.github.io/MEU-LINE-808/` pelo endereço real (4 ocorrências).
 
 ---
 
 ## Histórico
 
+- **v2.0** · página vira demonstração estática com recado de agradecimento (sem JavaScript)
 - **v1.3** · eventos configuráveis, seletor de evento, rodapé com direitos e Instagram
 - **v1.2** · grupos de conflito (2+ DJs), "escolher um", lista com altura uniforme, ícone de conflito
 - **v1.1** · tutorial guiado, tags de palco, papel de parede com tag vertical
@@ -92,4 +95,4 @@ Nomes do festival, artistas, palcos, marcas e a programação pertencem aos seus
 
 ## Contato
 
-Instagram: [@thaimerso](https://www.instagram.com/thaimerso/)
+Instagram: [@thaimerso](https://www.instagram.com/thaimerso/) · X: [@thaimersonn](https://x.com/thaimersonn)
